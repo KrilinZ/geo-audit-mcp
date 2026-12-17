@@ -1,0 +1,33 @@
+name: Publish image and MCP Registry entry
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm test
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push image
+        run: |
+          V=$(node -p "require('./package.json').version")
+          docker build -t ghcr.io/krilinz/geo-audit-mcp:$V -t ghcr.io/krilinz/geo-audit-mcp:latest .
+          docker push ghcr.io/krilinz/geo-audit-mcp:$V
+          docker push ghcr.io/krilinz/geo-audit-mcp:latest
+      - name: Publish to the official MCP Registry
+        run: |
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
