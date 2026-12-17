@@ -15,7 +15,7 @@ Built and maintained by **Nacho López, CEO of [simonslead.com](https://simonsle
 | AI crawlers | robots.txt lets GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended and CCBot in |
 | llms.txt | `/llms.txt` exists |
 | Sitemap | A sitemap is declared or found at `/sitemap.xml` |
-| Indexable | No `noindex` in meta robots or `X-Robots-Tag` |
+| Indexable | No `noindex` in the meta robots tag |
 | Server-rendered text | At least 150 words in the HTML, without running JavaScript |
 | Title | 10 to 70 characters |
 | Meta description | 50 to 170 characters |
