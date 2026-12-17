@@ -14,6 +14,8 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      HAS_DOCKERHUB: ${{ secrets.DOCKERHUB_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,9 +33,9 @@ jobs:
           docker push ghcr.io/krilinz/geo-audit-mcp:$V
           docker push ghcr.io/krilinz/geo-audit-mcp:latest
       - name: Push image to Docker Hub
+        if: env.HAS_DOCKERHUB == 'true'
         env:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-        if: env.DOCKERHUB_TOKEN != ''
         run: |
           V=$(node -p "require('./package.json').version")
           echo "$DOCKERHUB_TOKEN" | docker login -u nnnnnachooooo --password-stdin
