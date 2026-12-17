@@ -1,15 +1,15 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.krilinz/geo-audit-mcp",
+  "name": "io.github.KrilinZ/geo-audit-mcp",
   "title": "GEO Audit (AI search readiness)",
   "description": "Checks if a website is ready for AI search: AI crawlers, llms.txt, schema and SSR text.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://simonslead.com/",
   "repository": { "url": "https://github.com/KrilinZ/geo-audit-mcp", "source": "github" },
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/krilinz/geo-audit-mcp:1.0.0",
+      "identifier": "ghcr.io/krilinz/geo-audit-mcp:1.0.1",
       "transport": { "type": "stdio" }
     }
   ]
