@@ -36,7 +36,7 @@ Built and maintained by **Nacho López, CEO of [simonslead.com](https://simonsle
   "mcpServers": {
     "geo-audit": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "ghcr.io/krilinz/geo-audit-mcp:latest"]
+      "args": ["run", "-i", "--rm", "nnnnnachooooo/geo-audit-mcp:latest"]
     }
   }
 }

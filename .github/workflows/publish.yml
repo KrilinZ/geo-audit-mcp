@@ -3,6 +3,10 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      registry:
+        description: "Set to skip to only push images"
+        default: "publish"
 permissions:
   contents: read
   packages: write
@@ -26,7 +30,19 @@ jobs:
           docker build -t ghcr.io/krilinz/geo-audit-mcp:$V -t ghcr.io/krilinz/geo-audit-mcp:latest .
           docker push ghcr.io/krilinz/geo-audit-mcp:$V
           docker push ghcr.io/krilinz/geo-audit-mcp:latest
+      - name: Push image to Docker Hub
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        if: env.DOCKERHUB_TOKEN != ''
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "$DOCKERHUB_TOKEN" | docker login -u nnnnnachooooo --password-stdin
+          for T in $V latest; do
+            docker tag ghcr.io/krilinz/geo-audit-mcp:$T nnnnnachooooo/geo-audit-mcp:$T
+            docker push nnnnnachooooo/geo-audit-mcp:$T
+          done
       - name: Publish to the official MCP Registry
+        if: github.event_name == 'push' || inputs.registry != 'skip'
         run: |
           curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
           ./mcp-publisher login github-oidc
