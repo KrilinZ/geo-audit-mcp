@@ -36,7 +36,7 @@
   "homepage": "https://simonslead.com/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/KrilinZ/geo-audit-mcp.git"
+    "url": "git+https://github.com/NachoLopezCuadrado/geo-audit-mcp.git"
   },
   "license": "MIT",
   "dependencies": {

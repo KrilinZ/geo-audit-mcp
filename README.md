@@ -47,7 +47,7 @@ Image on Docker Hub: [nnnnnachooooo/geo-audit-mcp](https://hub.docker.com/r/nnnn
 ### From source (Node 18+)
 
 ```bash
-git clone https://github.com/KrilinZ/geo-audit-mcp.git
+git clone https://github.com/NachoLopezCuadrado/geo-audit-mcp.git
 cd geo-audit-mcp && npm install
 ```
 
@@ -72,3 +72,8 @@ These checks cover the technical basics. Being cited by AI assistants also depen
 ## License
 
 MIT © Nacho López, [simonslead.com](https://simonslead.com/)
+
+
+---
+
+⭐ **Found it useful?** Star this repo and [follow @NachoLopezCuadrado](https://github.com/NachoLopezCuadrado) on GitHub to get new releases and tools in your feed.
