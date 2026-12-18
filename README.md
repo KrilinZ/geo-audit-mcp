@@ -31,7 +31,7 @@ Built and maintained by **Nacho López, CEO of [simonslead.com](https://simonsle
 
 ### Docker
 
-Image on Docker Hub: [nnnnnachooooo/geo-audit-mcp](https://hub.docker.com/r/nnnnnachooooo/geo-audit-mcp) (also `ghcr.io/krilinz/geo-audit-mcp`).
+Image on Docker Hub: [nnnnnachooooo/geo-audit-mcp](https://hub.docker.com/r/nnnnnachooooo/geo-audit-mcp) (also `ghcr.io/nacholopezcuadrado/geo-audit-mcp`).
 
 ```json
 {
@@ -47,7 +47,7 @@ Image on Docker Hub: [nnnnnachooooo/geo-audit-mcp](https://hub.docker.com/r/nnnn
 ### From source (Node 18+)
 
 ```bash
-git clone https://github.com/KrilinZ/geo-audit-mcp.git
+git clone https://github.com/NachoLopezCuadrado/geo-audit-mcp.git
 cd geo-audit-mcp && npm install
 ```
 
