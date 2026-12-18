@@ -29,9 +29,9 @@ jobs:
       - name: Build and push image
         run: |
           V=$(node -p "require('./package.json').version")
-          docker build -t ghcr.io/krilinz/geo-audit-mcp:$V -t ghcr.io/krilinz/geo-audit-mcp:latest .
-          docker push ghcr.io/krilinz/geo-audit-mcp:$V
-          docker push ghcr.io/krilinz/geo-audit-mcp:latest
+          docker build -t ghcr.io/nacholopezcuadrado/geo-audit-mcp:$V -t ghcr.io/nacholopezcuadrado/geo-audit-mcp:latest .
+          docker push ghcr.io/nacholopezcuadrado/geo-audit-mcp:$V
+          docker push ghcr.io/nacholopezcuadrado/geo-audit-mcp:latest
       - name: Push image to Docker Hub
         if: env.HAS_DOCKERHUB == 'true'
         env:
@@ -40,7 +40,7 @@ jobs:
           V=$(node -p "require('./package.json').version")
           echo "$DOCKERHUB_TOKEN" | docker login -u nnnnnachooooo --password-stdin
           for T in $V latest; do
-            docker tag ghcr.io/krilinz/geo-audit-mcp:$T nnnnnachooooo/geo-audit-mcp:$T
+            docker tag ghcr.io/nacholopezcuadrado/geo-audit-mcp:$T nnnnnachooooo/geo-audit-mcp:$T
             docker push nnnnnachooooo/geo-audit-mcp:$T
           done
       - name: Publish to the official MCP Registry

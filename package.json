@@ -2,7 +2,7 @@
   "name": "@simonslead/geo-audit-mcp",
   "version": "1.0.2",
   "description": "Free MCP server that checks if a website is ready for AI search (ChatGPT, Gemini, Perplexity): AI crawler access, llms.txt, structured data, server-rendered content and more. By simonslead.com.",
-  "mcpName": "io.github.KrilinZ/geo-audit-mcp",
+  "mcpName": "io.github.NachoLopezCuadrado/geo-audit-mcp",
   "type": "module",
   "bin": {
     "geo-audit-mcp": "src/index.js"
