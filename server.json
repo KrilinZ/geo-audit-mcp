@@ -9,7 +9,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/nacholopezcuadrado/geo-audit-mcp:1.0.3",
+      "identifier": "docker.io/nnnnnachooooo/geo-audit-mcp:1.0.3",
       "transport": { "type": "stdio" }
     }
   ]

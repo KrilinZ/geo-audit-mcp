@@ -14,8 +14,6 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    env:
-      HAS_DOCKERHUB: ${{ secrets.DOCKERHUB_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,14 +24,11 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push image
+      - name: Build image
         run: |
           V=$(node -p "require('./package.json').version")
           docker build -t ghcr.io/nacholopezcuadrado/geo-audit-mcp:$V -t ghcr.io/nacholopezcuadrado/geo-audit-mcp:latest .
-          docker push ghcr.io/nacholopezcuadrado/geo-audit-mcp:$V
-          docker push ghcr.io/nacholopezcuadrado/geo-audit-mcp:latest
-      - name: Push image to Docker Hub
-        if: env.HAS_DOCKERHUB == 'true'
+      - name: Push image to Docker Hub (the one listed in the MCP Registry)
         env:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
@@ -43,6 +38,12 @@ jobs:
             docker tag ghcr.io/nacholopezcuadrado/geo-audit-mcp:$T nnnnnachooooo/geo-audit-mcp:$T
             docker push nnnnnachooooo/geo-audit-mcp:$T
           done
+      - name: Push image to ghcr.io (optional mirror)
+        continue-on-error: true
+        run: |
+          V=$(node -p "require('./package.json').version")
+          docker push ghcr.io/nacholopezcuadrado/geo-audit-mcp:$V
+          docker push ghcr.io/nacholopezcuadrado/geo-audit-mcp:latest
       - name: Publish to the official MCP Registry
         if: github.event_name == 'push' || inputs.registry != 'skip'
         run: |
