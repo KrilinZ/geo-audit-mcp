@@ -61,6 +61,12 @@ cd geo-audit-mcp && npm install
 
 Then ask your assistant: *"Audit example.com for AI search readiness."*
 
+## Try it on Glama
+
+[![NachoLopezCuadrado/geo-audit-mcp MCP server](https://glama.ai/mcp/servers/NachoLopezCuadrado/geo-audit-mcp/badges/score.svg)](https://glama.ai/mcp/servers/NachoLopezCuadrado/geo-audit-mcp)
+
+GEO Audit MCP is listed on [Glama](https://glama.ai/mcp/servers/NachoLopezCuadrado/geo-audit-mcp). Browse its tools, check its quality score and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
 ## Privacy
 
 The server only fetches the public URL you give it, plus its `robots.txt`, `llms.txt` and `sitemap.xml`. It refuses private and local addresses and sends nothing anywhere else.
