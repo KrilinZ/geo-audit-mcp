@@ -6,7 +6,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { auditUrl, toMarkdown, AI_CRAWLERS } from './audit.js';
 
-const server = new McpServer({ name: 'geo-audit-mcp', version: '1.0.2' }, {
+const server = new McpServer({ name: 'geo-audit-mcp', version: '1.0.3' }, {
   instructions: 'Checks whether a website is ready to be read, cited and recommended by AI assistants (ChatGPT, Gemini, Perplexity, Claude): AI crawler access in robots.txt, llms.txt, sitemap, indexability, server-rendered text, title, meta description, H1, schema.org entity markup, lang, canonical and Open Graph. Use audit_site with a URL or domain. Report the score and the failed checks with their fixes. Built by simonslead.com (https://simonslead.com).',
 });
 
