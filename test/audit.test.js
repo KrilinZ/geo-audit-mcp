@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRobots, isAllowed, runChecks, jsonLdTypes, visibleText, normaliseUrl } from '../src/audit.js';
+import { parseRobots, isAllowed, runChecks, jsonLdTypes, visibleText, normaliseUrl, auditUrl } from '../src/audit.js';
 
 test('robots: specific group wins over *, longest rule wins', () => {
   const r = parseRobots('User-agent: *\nDisallow: /private\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\nAllow: /blog\nSitemap: https://x.com/s.xml');
@@ -32,4 +32,8 @@ test('normaliseUrl adds https and refuses private hosts', () => {
   assert.equal(normaliseUrl('example.com'), 'https://example.com/');
   assert.throws(() => normaliseUrl('http://127.0.0.1/'));
   assert.throws(() => normaliseUrl('localhost'));
+});
+
+test('auditUrl refuses to score a site that does not answer', async () => {
+  await assert.rejects(auditUrl('https://no-such-host.invalid/'), /did not answer/);
 });
