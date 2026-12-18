@@ -190,6 +190,10 @@ export function normaliseUrl(input) {
 export async function auditUrl(input) {
   const url = normaliseUrl(input);
   const page = await get(url);
+  if (page.status == null) {
+    // No answer at all: a score here would be misleading (checks like HTTPS or robots.txt would pass by default).
+    throw new Error(`the site did not answer (${page.error || 'no response'}). Check the address and try again.`);
+  }
   const origin = new URL(page.url || url).origin;
   const [robots, llms, sitemap] = await Promise.all([
     get(`${origin}/robots.txt`, { max: 500_000 }),
